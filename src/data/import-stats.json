@@ -1,16 +1,16 @@
 {
  "export": "evenements.json.gz",
- "lu_le": "2026-11-27",
- "evenements": 69224,
- "marches": 3731,
- "datatourisme": 3729,
+ "lu_le": "2026-11-28",
+ "evenements": 70157,
+ "marches": 3816,
+ "datatourisme": 3814,
  "officiels": 2,
- "avec_horaires": 3096,
- "communes": 3104,
- "gratuits": 1133,
+ "avec_horaires": 3164,
+ "communes": 3160,
+ "gratuits": 1152,
  "exclus": {
-  "pas un marché": 45,
-  "terminé": 84
+  "terminé": 118,
+  "pas un marché": 45
  },
  "annee_corrigee": 0,
  "departements": {
@@ -34,6 +34,7 @@
   "74": "Haute-Savoie",
   "07": "Ardèche",
   "58": "Nièvre",
+  "988": "Nouvelle-Calédonie",
   "06": "Alpes-Maritimes",
   "30": "Gard",
   "62": "Pas-de-Calais",
