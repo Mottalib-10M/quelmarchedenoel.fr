@@ -1,4 +1,5 @@
 ---
+import STATS from '../../data/import-stats.json';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
@@ -18,7 +19,7 @@ const lang = 'fr';
     </ol>
     <p>Nous ne reprenons ni date ni horaire de la presse, des réseaux sociaux ou des annuaires. Un horaire absent de la fiche s'affiche « non publié », jamais deviné.</p>
     <h2>Mise à jour</h2>
-    <p>L'export DATAtourisme est relu à la main, puis le site est reconstruit ; aucune mise à jour ne tourne seule. Date de la dernière lecture : {displayDate(LAST_UPDATED, 'fr-FR')}. Révision complète au moins tous les {REVIEW_CYCLE_MONTHS} mois, et avant chaque saison.</p>
+    <p>L'export DATAtourisme est relu chaque jour d'octobre à janvier (chaque lundi le reste de l'année), puis le site est reconstruit. Date de la dernière lecture : {displayDate(STATS.lu_le, 'fr-FR')}. Révision complète au moins tous les {REVIEW_CYCLE_MONTHS} mois, et avant chaque saison.</p>
     <h2>Corrections</h2>
     <p>Chaque signalement est vérifié sur la page de l'organisateur. Une correction confirmée entre dans le fichier des fiches relues, avec sa source et sa date de lecture.</p>
     <h2>Indépendance</h2>

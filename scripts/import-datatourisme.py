@@ -4,13 +4,15 @@
 Usage : python3 scripts/import-datatourisme.py <evenements.json.gz> <communes.json> [date-du-jour AAAA-MM-JJ]
   - evenements.json.gz : https://data.cquest.org/datatourisme/evenements.json.gz (export quotidien)
   - communes.json      : https://geo.api.gouv.fr/communes?fields=nom,code,centre,population,codeDepartement,codeRegion&format=json
-Écrit src/data/marches.json (tous les marchés encore à venir), src/data/villes.json (centres de recherche),
+Écrit src/data/marches.json (la saison : la lecture du jour FUSIONNÉE avec la saison déjà en base, voir
+scripts/fusion_marches.py ; l'export retire les événements passés), src/data/villes.json (centres de recherche),
 public/data/marches.json (même contenu, chargé par le chercheur de l'accueil) et src/data/import-stats.json.
 Les fiches relues à la main sur les pages officielles (src/data/officiels.json) sont ajoutées telles quelles.
-Rien ne tourne automatiquement : le script se relance à la main, puis le site se reconstruit.
+Relancé chaque jour d'octobre à janvier par .github/workflows/deploy.yml (npm run update-data), puis le site se reconstruit.
 """
 import gzip, json, re, sys, os, collections
 from datetime import date
+from fusion_marches import fusion, ecarte, DEBUT_SAISON, FIN_SAISON
 SRC, COMM = sys.argv[1], sys.argv[2]
 TODAY = sys.argv[3] if len(sys.argv) > 3 else '2026-11-13'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,8 +45,6 @@ def mask(days):
     return m or 127
 hm = lambda t: (t or '')[:5]
 NOEL = re.compile(r"(march[ée]s?|village|f[ée]erie)\s+(de\s+|du\s+)?no[ëe]l", re.I)
-# Ce qui se passe AU marché sans être le marché : concert, feu d'artifice, inauguration, sortie organisée…
-PAS_UN_MARCHE = re.compile(r"^\W*(concert|feu d|inauguration|spectacle|sortie|offre|jeu de piste|courses|les mascottes|illumination|activit|conte|atelier|un apr[eè]s-midi|chorale|visite|balade|parade|exposition|go[uû]ter|d[ée]fil[ée] de saint)", re.I)
 REG = {'Grand Est': 'grand-est', 'Nouvelle-Aquitaine': 'nouvelle-aquitaine', 'Occitanie': 'occitanie', 'Pays de la Loire': 'pays-de-la-loire',
        'Normandie': 'normandie', 'Centre-Val de Loire': 'centre-val-de-loire', 'Auvergne-Rhône-Alpes': 'auvergne-rhone-alpes',
        'Bourgogne-Franche-Comté': 'bourgogne-franche-comte', 'Bretagne': 'bretagne', 'Hauts-de-France': 'hauts-de-france',
@@ -53,9 +53,9 @@ out, deps, exclus, corrige = [], {}, collections.Counter(), set()
 for x in g:
     name = (lab(x) or '').strip()
     if not NOEL.search(name): continue
-    if PAS_UN_MARCHE.search(name): exclus['pas un marché'] += 1; continue
+    if ecarte(name): exclus['annulé ou pas un marché'] += 1; continue
     sd = [V(i) for i in L(x.get('schema:startDate'))]; ed = [V(i) for i in L(x.get('schema:endDate'))]
-    if not ed or max(ed) < TODAY: exclus['terminé'] += 1; continue
+    if not ed: exclus['sans date'] += 1; continue
     loc = R(L(x.get('isLocatedAt'))[0]) if x.get('isLocatedAt') else {}
     ad = R(L(loc.get('schema:address'))[0]) if loc.get('schema:address') else {}
     geo = R(loc.get('schema:geo')) if loc.get('schema:geo') else {}
@@ -86,7 +86,7 @@ for x in g:
         return list(r)
     regles = [annee(r) for r in regles]; heures = [annee(r) for r in heures]
     regles = sorted({tuple(r) for r in regles}); heures = sorted({tuple(r) for r in heures})
-    if max(r[1] for r in regles) < TODAY: exclus['terminé'] += 1; continue
+    if not DEBUT_SAISON <= max(r[1] for r in regles) <= FIN_SAISON: exclus['hors saison'] += 1; continue
     contact = R(L(x.get('hasContact'))[0]) if x.get('hasContact') else {}
     free = None
     for of in L(x.get('offers')):
@@ -106,6 +106,11 @@ for x in g:
                 'cp': ad.get('schema:postalCode') or '', 'insee': city.get('insee') or '', 'd': dc, 'r': REG.get(lab(reg) or '', ''),
                 'la': la, 'lo': lo, 's': min(r[0] for r in regles), 'e': max(r[1] for r in regles), 'o': [list(r) for r in regles], 'h': [list(r) for r in heures],
                 'f': free, 'w': web[0] if web else '', 'org': org.get('schema:legalName') or '', 'u': V(x.get('lastUpdate')) or '', 'src': 'dt'})
+BASE = os.path.join(ROOT, 'src/data/marches.json')
+ancien = [m for m in json.load(open(BASE)) if m.get('src') == 'dt'] if os.path.exists(BASE) else []
+out = fusion(ancien, out, TODAY)
+STATS_AV = os.path.join(ROOT, 'src/data/import-stats.json')
+if os.path.exists(STATS_AV): deps = {**json.load(open(STATS_AV)).get('departements', {}), **deps}  # départements des fiches terminées gardées
 # Liens morts relevés par check-sources (404/410) : le marché reste, sans lien vers une page disparue.
 MORTS = set(json.load(open(os.path.join(ROOT, 'scripts/liens-morts.json')))['urls'])
 for m in out:

@@ -1,4 +1,5 @@
 ---
+import STATS from '../../data/import-stats.json';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, REVIEW_CYCLE_MONTHS, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
@@ -18,7 +19,7 @@ const lang = 'en';
     </ol>
     <p>We take no date or time from the press, social networks or directories. A time missing from the listing shows as "not published", never guessed.</p>
     <h2>Updates</h2>
-    <p>The DATAtourisme export is read by hand, then the site is rebuilt; no update runs on its own. Last reading: {displayDate(LAST_UPDATED, 'en-GB')}. Full review at least every {REVIEW_CYCLE_MONTHS} months and before each season.</p>
+    <p>The DATAtourisme export is read every day from October to January (every Monday the rest of the year), then the site is rebuilt. Last reading: {displayDate(STATS.lu_le, 'en-GB')}. Full review at least every {REVIEW_CYCLE_MONTHS} months and before each season.</p>
     <h2>Corrections</h2>
     <p>Every report is checked against the organiser's page. A confirmed correction goes into the file of hand-checked listings, with its source and reading date.</p>
     <h2>Independence</h2>

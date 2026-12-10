@@ -11,10 +11,11 @@ export const VILLES = VILLES_RAW as Ville[];
 export { STATS };
 /** Jour de lecture de l'export DATAtourisme (et des pages officielles). */
 export const LU_LE = STATS.lu_le;
-/** Premier et dernier jour proposés dans les listes de dates. */
-export const SAISON = { debut: LU_LE, fin: '2027-01-10' };
-/** Jour montré au premier rendu : le premier samedi de l'Avent 2026, jour où le plus de marchés sont ouverts. */
-export const JOUR_REPERE = '2026-11-28';
+/** Saison 2026 : de la première lecture (13 novembre ; les jours d'une fiche ouverte plus tôt se comptent à partir de là) au 10 janvier 2027
+ *  (mêmes bornes que scripts/fusion_marches.py). Fixe : les jours passés restent comptés. */
+export const SAISON = { debut: '2026-11-13', fin: '2027-01-10' };
+/** Jour montré au premier rendu : le jour de la dernière lecture pendant la saison, sinon le premier samedi de l'Avent. */
+export const JOUR_REPERE = LU_LE >= SAISON.debut && LU_LE <= SAISON.fin ? LU_LE : '2026-11-28';
 
 export const REGIONS: Array<{ id: string; fr: string; en: string; deps: string[] }> = [
   { id: 'grand-est', fr: 'Grand Est', en: 'Grand Est', deps: ['67', '68', '57', '54', '55', '88', '51', '08', '10', '52'] },

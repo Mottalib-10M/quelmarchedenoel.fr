@@ -2,7 +2,7 @@ name: DATAtourisme update and deploy
 
 # Export quotidien DATAtourisme (Licence Ouverte 2.0, publié vers 11 h UTC) : d'octobre à janvier, chaque jour
 # à 12 h 40 UTC ; le reste de l'année, chaque lundi. scripts/update-data.sh télécharge l'export et les communes
-# (geo.api.gouv.fr), relance scripts/import-datatourisme.py au jour de Paris (les marchés terminés sortent),
+# (geo.api.gouv.fr), relance scripts/import-datatourisme.py au jour de Paris (fusion avec la saison en base, scripts/fusion_marches.py : les marchés terminés restent),
 # puis le site est reconstruit et publié.
 # Ce workflow est le seul qui publie le site : push sur main, tâche planifiée et lancement manuel.
 # Modèle : canadaprocessingtimes.com/.github/workflows/update-data.yml (RECETTE, sites à données datées).

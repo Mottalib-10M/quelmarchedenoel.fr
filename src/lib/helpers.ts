@@ -4,11 +4,13 @@ import type { Helpers } from './page-types';
 import { formatNumber, formatMoney, displayDate, type Lang } from './format';
 import { KIT } from './kit';
 import P from '../data/params-2026.json';
+import STATS from '../data/import-stats.json';
 import { PLANNED_IDS } from './planned';
 
 type Src = { url: string; label: { fr: string; en: string } };
 const RAW = (P as unknown as { sources: Record<string, Src> }).sources;
-const lab = (v: Src, lang: Lang) => (lang === 'fr' ? v.label.fr : v.label.en);
+// {lu} : jour de la dernière lecture de l'export DATAtourisme.
+const lab = (v: Src, lang: Lang) => (lang === 'fr' ? v.label.fr : v.label.en).replace('{lu}', displayDate(STATS.lu_le, lang === 'fr' ? 'fr-FR' : 'en-GB'));
 export const SOURCES = (lang: Lang): Record<string, { url: string; label: string }> =>
   Object.fromEntries(Object.entries(RAW).map(([k, v]) => [k, { url: v.url, label: lab(v, lang) }]));
 export const sourceList = (keys: string[], lang: Lang) => { const S = SOURCES(lang); return keys.map((k) => ({ name: S[k].label, url: S[k].url })); };

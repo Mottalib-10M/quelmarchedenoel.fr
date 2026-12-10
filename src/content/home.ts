@@ -1,6 +1,6 @@
 /** Accueil, français et anglais. Chaque nombre vient de marches.json (lib/blocs.ts) ou de import-stats.json. */
 import type { FAQ } from '../lib/page-types';
-import { B, C, N, STATS, jm } from './guides/_f';
+import { B, C, N, STATS, jm, LU } from './guides/_f';
 import { MARCHES, REGIONS } from '../lib/data';
 
 type L = 'fr' | 'en';
@@ -25,7 +25,7 @@ const fr: HomeLang = {
   h1: 'Marchés de Noël 2026 : lesquels sont ouverts près de chez vous',
   homeCard: 'Les marchés de Noël ouverts le jour de votre choix, autour de votre ville ou de votre position',
   intro: `Choisissez une ville de départ ou votre position, un jour et une distance : le moteur de recherche parcourt les ${N(STATS.marches, 'fr')} marchés de Noël de la saison 2026 et donne ceux qui sont ouverts, leurs horaires ce jour-là et le chemin.`,
-  resume: `La saison 2026 des marchés de Noël compte ${N(STATS.marches, 'fr')} marchés dans ${N(STATS.communes, 'fr')} communes, d'après DATAtourisme, la base nationale où les offices de tourisme publient leurs événements, lue le 13 novembre 2026 et complétée pour Strasbourg et Lille par leurs pages officielles. Le samedi ${jm('2026-11-28', 'fr')}, premier week-end de l'Avent, ${C(sam28, 'fr')} sont ouverts ; le samedi ${jm('2026-12-05', 'fr')}, ${C(sam5, 'fr')}, le plus haut des samedis ; le samedi ${jm('2026-12-19', 'fr')}, il n'en reste que ${C(sam19, 'fr')}. Le 24 décembre, ${C(le24, 'fr')} ouvrent encore, et seulement ${C(apres, 'fr')} après Noël. La plupart sont des marchés de village : ${C(unj, 'fr')} ne durent qu'un jour, et ${C(lg, 'fr')} seulement restent ouverts vingt jours ou plus. L'Alsace en réunit ${C(alsace, 'fr')}. ${C(hor, 'fr')} fiches publient des horaires ; pour les autres, le moteur de recherche écrit « non publiés » plutôt que de deviner. Chaque résultat renvoie à la fiche de l'office de tourisme ou au site de l'organisateur, à vérifier avant un long trajet.`,
+  resume: `La saison 2026 des marchés de Noël compte ${N(STATS.marches, 'fr')} marchés dans ${N(STATS.communes, 'fr')} communes, d'après DATAtourisme, la base nationale où les offices de tourisme publient leurs événements, lue le ${LU('fr')} et complétée pour Strasbourg et Lille par leurs pages officielles. Le samedi ${jm('2026-11-28', 'fr')}, premier week-end de l'Avent, ${C(sam28, 'fr')} sont ouverts ; le samedi ${jm('2026-12-05', 'fr')}, ${C(sam5, 'fr')} ; le samedi ${jm('2026-12-19', 'fr')}, il n'en reste que ${C(sam19, 'fr')}. Le 24 décembre, ${C(le24, 'fr')} ouvrent encore, et seulement ${C(apres, 'fr')} après Noël. La plupart sont des marchés de village : ${C(unj, 'fr')} ne durent qu'un jour, et ${C(lg, 'fr')} seulement restent ouverts vingt jours ou plus. L'Alsace en réunit ${C(alsace, 'fr')}. ${C(hor, 'fr')} fiches publient des horaires ; pour les autres, le moteur de recherche écrit « non publiés » plutôt que de deviner. Chaque résultat renvoie à la fiche de l'office de tourisme ou au site de l'organisateur, à vérifier avant un long trajet.`,
   questionsTitle: 'Les questions que l\'on se pose avant de partir',
   questions: [
     { id: 'strasbourg', q: 'Quand ouvre le marché de Noël de Strasbourg ?', a: 'Du 27 novembre au 24 décembre 2026, de 11 h 30 à 21 h, d\'après la Ville.' },
@@ -48,7 +48,7 @@ const fr: HomeLang = {
     ['Avec horaires publiés', `${C(hor, 'fr')} (${pct(hor.length, M.length, 'fr')})`],
     ['Entrée gratuite indiquée', C(grat, 'fr')],
   ],
-  chiffresNote: 'Comptes faits sur l\'export DATAtourisme lu le 13 novembre 2026, plus Strasbourg et Lille relus sur leurs pages officielles. Un marché compte un jour s\'il a lieu ce jour-là, à n\'importe quelle heure.',
+  chiffresNote: `Comptes faits sur l'export DATAtourisme lu le ${LU('fr')}, plus Strasbourg et Lille relus sur leurs pages officielles. Un marché compte un jour s'il a lieu ce jour-là, à n'importe quelle heure.`,
   regionsTitle: 'Les marchés de Noël par région',
   regionsNote: 'À savoir avant de lire : les offices de tourisme ne publient pas tous leurs marchés dans la base nationale. L\'Île-de-France, la Corse et une partie des Hauts-de-France et de Provence-Alpes-Côte d\'Azur y sont presque absentes : un petit nombre veut dire « peu de marchés publiés », pas « peu de marchés ». Les régions sans lien n\'ont pas de page, faute de marchés publiés en nombre suffisant.',
   couverture: 'Paris, l\'Île-de-France et la Corse sont presque absents de la base des offices de tourisme : pour ces régions, la liste est très incomplète.',
@@ -79,7 +79,7 @@ const en: HomeLang = {
   h1: 'Christmas markets in France 2026: which are open near you',
   homeCard: 'The Christmas markets open on the day you choose, around your town or your location',
   intro: `Pick a starting town or your location, a day and a distance: the finder goes through the ${N(STATS.marches, 'en')} Christmas markets in France for the 2026 season and shows the ones open, their hours that day and how to get there.`,
-  resume: `The 2026 Christmas market season in France counts ${N(STATS.marches, 'en')} markets in ${N(STATS.communes, 'en')} towns and villages, according to the DATAtourisme export read on 13 November 2026, with Strasbourg and Lille added from their official pages. On Saturday ${jm('2026-11-28', 'en')}, the first Advent weekend, ${C(sam28, 'en')} are open; on Saturday ${jm('2026-12-05', 'en')}, ${C(sam5, 'en')}, the highest of all Saturdays; on Saturday ${jm('2026-12-19', 'en')}, only ${C(sam19, 'en')} remain. On 24 December, ${C(le24, 'en')} still open, and only ${C(apres, 'en')} after Christmas. Most are village markets: ${C(unj, 'en')} last a single day, and only ${C(lg, 'en')} stay open twenty days or more. Alsace alone has ${C(alsace, 'en')}. ${C(hor, 'en')} listings publish hours; for the rest, the finder says "not published" rather than guess. Each result links to the tourist office listing or the organiser's site, worth checking before a long trip.`,
+  resume: `The 2026 Christmas market season in France counts ${N(STATS.marches, 'en')} markets in ${N(STATS.communes, 'en')} towns and villages, according to the DATAtourisme export read on ${LU('en')}, with Strasbourg and Lille added from their official pages. On Saturday ${jm('2026-11-28', 'en')}, the first Advent weekend, ${C(sam28, 'en')} are open; on Saturday ${jm('2026-12-05', 'en')}, ${C(sam5, 'en')}; on Saturday ${jm('2026-12-19', 'en')}, only ${C(sam19, 'en')} remain. On 24 December, ${C(le24, 'en')} still open, and only ${C(apres, 'en')} after Christmas. Most are village markets: ${C(unj, 'en')} last a single day, and only ${C(lg, 'en')} stay open twenty days or more. Alsace alone has ${C(alsace, 'en')}. ${C(hor, 'en')} listings publish hours; for the rest, the finder says "not published" rather than guess. Each result links to the tourist office listing or the organiser's site, worth checking before a long trip.`,
   questionsTitle: 'What people ask before setting off',
   questions: [
     { id: 'strasbourg', q: 'When does the Strasbourg market open?', a: 'From 27 November to 24 December 2026, 11:30 to 21:00, according to the City.' },
@@ -102,7 +102,7 @@ const en: HomeLang = {
     ['With published hours', `${C(hor, 'en')} (${pct(hor.length, M.length, 'en')})`],
     ['Free entry stated', C(grat, 'en')],
   ],
-  chiffresNote: 'Counts made on the DATAtourisme export read on 13 November 2026, plus Strasbourg and Lille read on their official pages. A market counts on a day if it takes place that day, at any time.',
+  chiffresNote: `Counts made on the DATAtourisme export read on ${LU('en')}, plus Strasbourg and Lille read on their official pages. A market counts on a day if it takes place that day, at any time.`,
   regionsTitle: 'Christmas markets by region',
   regionsNote: 'Worth knowing first: tourist offices do not enter all their markets in the national base. Île-de-France, Corsica and parts of Hauts-de-France and Provence-Alpes-Côte d\'Azur are nearly absent: a low number means "few markets entered", not "few markets". Regions without a link have no page, as too few markets are entered.',
   couverture: 'Paris, Île-de-France and Corsica are nearly absent from the tourist offices\' base: for these regions the list is far from complete.',

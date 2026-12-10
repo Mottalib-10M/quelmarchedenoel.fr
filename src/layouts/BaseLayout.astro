@@ -1,4 +1,5 @@
 ---
+import STATS from '../data/import-stats.json';
 import { displayDate } from '../lib/format';
 import { SCRIPT_TABLEAUX } from '../lib/tableaux';
 import { libellesTrame } from '../lib/libelles-trame';
@@ -181,7 +182,7 @@ const hero = Astro.slots.has('hero') ? (await Astro.slots.render('hero')).trim()
           <div class="flex flex-col items-center gap-2 text-center text-sm text-navy-500">
             <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {YEAR}</span></p>
             <p>{ui.footerBrowser}</p>
-            <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
+            <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={STATS.lu_le}>{displayDate(STATS.lu_le, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-navy-900">{consentStrings(lang).manage}</button></p>}
           </div>
