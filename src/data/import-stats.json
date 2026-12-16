@@ -1,15 +1,15 @@
 {
  "export": "evenements.json.gz",
  "lu_le": "2026-12-16",
- "evenements": 61397,
- "marches": 4772,
- "datatourisme": 4770,
+ "evenements": 60830,
+ "marches": 4763,
+ "datatourisme": 4761,
  "officiels": 2,
- "avec_horaires": 3995,
- "communes": 3849,
- "gratuits": 1462,
+ "avec_horaires": 3988,
+ "communes": 3844,
+ "gratuits": 1467,
  "exclus": {
-  "annulé ou pas un marché": 49,
+  "annulé ou pas un marché": 45,
   "hors saison": 82
  },
  "annee_corrigee": 0,
