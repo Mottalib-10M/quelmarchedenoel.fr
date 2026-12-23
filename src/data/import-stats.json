@@ -1,16 +1,16 @@
 {
  "export": "evenements.json.gz",
- "lu_le": "2026-12-22",
- "evenements": 66228,
- "marches": 4738,
- "datatourisme": 4736,
+ "lu_le": "2026-12-23",
+ "evenements": 66478,
+ "marches": 4763,
+ "datatourisme": 4761,
  "officiels": 2,
- "avec_horaires": 3967,
- "communes": 3834,
+ "avec_horaires": 3978,
+ "communes": 3843,
  "gratuits": 1483,
  "exclus": {
-  "annulé ou pas un marché": 31,
-  "hors saison": 147
+  "annulé ou pas un marché": 27,
+  "hors saison": 151
  },
  "annee_corrigee": 0,
  "departements": {
@@ -94,7 +94,8 @@
   "59": "Nord",
   "77": "Seine-et-Marne",
   "2A": "Corse-du-Sud",
-  "988": "Nouvelle-Calédonie"
+  "988": "Nouvelle-Calédonie",
+  "73": "Savoie"
  },
  "villes": 466
 }
